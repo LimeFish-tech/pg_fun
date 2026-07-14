@@ -1,0 +1,12 @@
+SELECT pg_describe_object(refclassid, refobjid, refobjsubid) AS object,
+       collname, collversion,
+       pg_collation_actual_version(refobjid) AS actual_version
+FROM pg_collation
+WHERE collprovider = 'c'  -- libc
+  AND collversion <> pg_collation_actual_version(oid);
+
+
+SELECT column1, count(*)
+FROM table_name
+GROUP BY column1 COLLATE "collation_name"
+HAVING count(*) > 1;
